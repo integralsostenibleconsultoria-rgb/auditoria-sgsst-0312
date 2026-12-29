@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Auditoría SG-SST · Resolución 0312 y Firma en Pantalla</title>
+  <meta name="description" content="Auditoría de Estándares Mínimos SG-SST (Resolución 0312 de 2019): datos de empresa, habilitación automática de 7, 21 o 60 estándares, firma táctil en celular y generación directa de PDF." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SG-SST 0312" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">0312</div>
+        <div class="brand-text">
+          <div class="brand-title">Auditoría SG-SST · Res. 0312</div>
+          <div class="brand-sub" id="topbar-company-label">Datos · Estándares · Firma · PDF</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-top highlight" id="btn-install-app" title="Instalar en celular">
+          📲 Instalar
+        </button>
+        <button type="button" class="btn-top" id="btn-backup-menu" title="Respaldar o restaurar datos">
+          💾 Respaldo
+        </button>
+      </div>
+    </header>
+
+    <div class="layout-body">
+      <!-- DESKTOP SIDEBAR (4 PASOS) -->
+      <aside class="sidebar" aria-label="Navegación principal">
+        <button class="nav-item active" data-tab="empresa">
+          <span>🏢</span> 1. Datos de Empresa
+        </button>
+        <button class="nav-item" data-tab="auditoria">
+          <span>✅</span> 2. Auditoría 0312
+          <span class="nav-badge" id="nav-score-badge">0%</span>
+        </button>
+        <button class="nav-item" data-tab="firma">
+          <span>✍️</span> 3. Firma en Pantalla
+          <span class="nav-badge" id="nav-sig-badge">0/2</span>
+        </button>
+        <button class="nav-item" data-tab="pdf">
+          <span>📄</span> 4. Generar PDF
+        </button>
+
+        <div class="sidebar-footer">
+          <strong>Resolución 0312 de 2019</strong><br />
+          Estándares Mínimos del SG-SST (Colombia).<br /><br />
+          <em>Tus datos y firmas se guardan localmente en este dispositivo.</em>
+        </div>
+      </aside>
+
+      <!-- MAIN VIEWS -->
+      <main class="main-content">
+        <!-- ==================== 1. DATOS DE LA EMPRESA ==================== -->
+        <section id="view-empresa" class="view-panel active">
+          <div class="page-header">
+            <div>
+              <h1>1. Datos de la Empresa</h1>
+              <p>Ingresa el número de trabajadores y nivel de riesgo ARL para habilitar automáticamente los Estándares Mínimos de la Resolución 0312.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-goto="auditoria">
+              Ir a Auditoría 0312 →
+            </button>
+          </div>
+
+          <!-- Resumen rápido -->
+          <div class="grid-3" style="margin-bottom: 16px;">
+            <div class="stat-box">
+              <div class="stat-label">Estándares habilitados</div>
+              <div class="stat-value" id="home-applicable-count">7</div>
+              <div class="stat-sub" id="home-applicable-reason">Art. 3 · ≤ 10 trab. · Riesgo I-III</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Cumplimiento 0312</div>
+              <div class="stat-value" id="home-score-value">0.0%</div>
+              <div class="stat-sub" id="home-score-level">CRÍTICO</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Firmas listas</div>
+              <div class="stat-value" id="home-sigs-count">0 / 2</div>
+              <div class="stat-sub">Para pegar en el PDF</div>
+            </div>
+          </div>
+
+          <!-- Formulario de empresa -->
+          <div class="card">
+            <h2 class="card-title">🏢 Información General</h2>
+            <p class="card-subtitle">Estos datos aparecen en el encabezado del acta y determinan automáticamente si aplican 7, 21 o 60 estándares.</p>
+            <form id="company-form" class="form-grid cols-3">
+              <div class="field">
+                <label for="co-name">Nombre o Razón Social</label>
+                <input id="co-name" type="text" placeholder="Ej. Soluciones Técnicas S.A.S." />
+              </div>
+              <div class="field">
+                <label for="co-nit">NIT o Cédula</label>
+                <input id="co-nit" type="text" placeholder="Ej. 901.234.567-8" />
+              </div>
+              <div class="field">
+                <label for="co-sector">Actividad económica / Sector</label>
+                <input id="co-sector" type="text" placeholder="Ej. Comercio, Oficina, Taller..." />
+              </div>
+              <div class="field">
+                <label for="co-workers">👥 Número de trabajadores</label>
+                <input id="co-workers" type="number" min="1" max="10000" value="8" />
+              </div>
+              <div class="field">
+                <label for="co-risk">⚠️ Nivel de Riesgo ARL</label>
+                <select id="co-risk">
+                  <option value="I">Riesgo I (Mínimo - Oficinas/Servicios)</option>
+                  <option value="II">Riesgo II (Bajo - Comercio/Almacén)</option>
+                  <option value="III">Riesgo III (Medio - Manufactura/Talleres)</option>
+                  <option value="IV">Riesgo IV (Alto - Transporte/Obra)</option>
+                  <option value="V">Riesgo V (Máximo - Construcción/Alturas/Minería)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="co-city">Ciudad</label>
+                <input id="co-city" type="text" placeholder="Ej. Bogotá D.C." />
+              </div>
+              <div class="field">
+                <label for="co-rep">Representante Legal / Empleador</label>
+                <input id="co-rep" type="text" placeholder="Nombre completo" />
+              </div>
+              <div class="field">
+                <label for="co-resp">Responsable SG-SST / Auditor</label>
+                <input id="co-resp" type="text" placeholder="Nombre completo" />
+              </div>
+              <div class="field">
+                <label for="co-license">Licencia SST / Curso 50h (opcional)</label>
+                <input id="co-license" type="text" placeholder="Ej. Lic. SST 12345 / Curso 50h" />
+              </div>
+            </form>
+
+            <div class="auto-rule-summary" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+              <div>
+                <span id="company-recommendation" class="pill pill-planear">
+                  Habilitado según Res. 0312: 7 Estándares Mínimos
+                </span>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                  1–10 trab. (Riesgo I–III) = <strong>7</strong> · 11–50 trab. (Riesgo I–III) = <strong>21</strong> · &gt;50 trab. o Riesgo IV–V = <strong>60</strong>.
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" id="btn-save-company">
+                  💾 Guardar datos
+                </button>
+                <button type="button" class="btn btn-primary" data-goto="auditoria">
+                  Continuar a 0312 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. AUDITORÍA RES. 0312 ==================== -->
+        <section id="view-auditoria" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1>2. Auditoría Resolución 0312</h1>
+              <p>Califica los estándares habilitados para tu empresa bajo el ciclo PHVA y registra evidencias o hallazgos.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft" data-goto="firma">
+                ✍️ Ir a Firmar
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-audit-download-pdf">
+                📥 Guardar PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Semáforo -->
+          <div id="audit-semaforo" class="semaforo-banner semaforo-critico">
+            <div>
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">Resultado Estándares Mínimos Res. 0312</div>
+              <div style="font-size:20px; font-weight:800; margin-top:2px;" id="semaforo-title">CRÍTICO</div>
+              <div style="font-size:13px; margin-top:4px; max-width:560px;" id="semaforo-desc">
+                Menor a 60%: Requiere Plan de Mejoramiento inmediato y seguimiento trimestral.
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="semaforo-score" id="semaforo-score">0.0%</div>
+              <div style="font-size:12px; font-weight:600;" id="semaforo-counts">0 / 7 cumplen</div>
+            </div>
+          </div>
+
+          <!-- Clasificación automática por Trabajadores + Nivel de Riesgo ARL -->
+          <div class="card">
+            <div class="auto-rule-box">
+              <div class="auto-rule-inputs">
+                <div class="field">
+                  <label for="audit-workers">👥 N.º de trabajadores</label>
+                  <input id="audit-workers" type="number" min="1" max="10000" value="8" />
+                </div>
+                <div class="field">
+                  <label for="audit-risk">⚠️ Nivel de Riesgo ARL</label>
+                  <select id="audit-risk">
+                    <option value="I">Riesgo I (Mínimo)</option>
+                    <option value="II">Riesgo II (Bajo)</option>
+                    <option value="III">Riesgo III (Medio)</option>
+                    <option value="IV">Riesgo IV (Alto)</option>
+                    <option value="V">Riesgo V (Máximo)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="auto-rule-summary">
+                <span class="pill pill-planear" id="audit-legal-badge">Habilitado automáticamente: 7 Estándares</span>
+                <p id="audit-profile-hint" style="margin:6px 0 0; font-size:12.5px; color:var(--text-muted); line-height:1.4;">
+                  Se habilitan automáticamente los estándares según tus trabajadores y nivel de riesgo.
+                </p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin:12px 0;">
+              <div class="filter-bar" style="margin:0;">
+                <button type="button" class="chip-btn active" data-profile="7" id="chip-prof-7">7 Estándares</button>
+                <button type="button" class="chip-btn" data-profile="21" id="chip-prof-21">21 Estándares</button>
+                <button type="button" class="chip-btn" data-profile="60" id="chip-prof-60">60 Estándares (100%)</button>
+              </div>
+              <label style="font-size:12px; color:var(--text-soft); display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="chk-manual-profile" />
+                Modo prueba manual
+              </label>
+            </div>
+
+            <div class="grid-4" id="audit-phva-bars"></div>
+          </div>
+
+          <!-- Filtros -->
+          <div class="filter-bar">
+            <button type="button" class="chip-btn active" data-cycle-filter="Todos">Todos</button>
+            <button type="button" class="chip-btn" data-cycle-filter="Planear">Planear</button>
+            <button type="button" class="chip-btn" data-cycle-filter="Hacer">Hacer</button>
+            <button type="button" class="chip-btn" data-cycle-filter="Verificar">Verificar</button>
+            <button type="button" class="chip-btn" data-cycle-filter="Actuar">Actuar</button>
+            <button type="button" class="chip-btn" data-cycle-filter="NoCumple">Solo No Cumple</button>
+          </div>
+
+          <!-- Lista de estándares -->
+          <div id="audit-list"></div>
+
+          <!-- Plan de Mejoramiento automático -->
+          <div class="card">
+            <h2 class="card-title">🛠️ Plan de Mejoramiento Automático (Ítems en "No cumple")</h2>
+            <p class="card-subtitle">Cada estándar marcado como "No cumple" se agrega aquí y aparecerá en tu PDF final.</p>
+            <div id="improvement-plan-container"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. FIRMA EN PANTALLA ==================== -->
+        <section id="view-firma" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1>3. Firma en la Pantalla del Celular</h1>
+              <p>Traza la firma con el dedo o mouse, guárdala con fondo transparente y pégala directamente en el acta PDF.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-goto="pdf">
+              Ir a Generar PDF →
+            </button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <div>
+                <h2 class="card-title" style="margin:0;">¿Quién va a firmar ahora?</h2>
+                <p class="card-subtitle" style="margin:3px 0 0;">Guarda las dos firmas para que aparezcan pegadas en el documento.</p>
+              </div>
+              <div class="filter-bar" style="margin:0;">
+                <button type="button" class="chip-btn active" data-sig-role="responsable">
+                  👷 Responsable SG-SST / Auditor
+                </button>
+                <button type="button" class="chip-btn" data-sig-role="representante">
+                  👔 Representante Legal / Empleador
+                </button>
+              </div>
+            </div>
+
+            <!-- Lienzo táctil -->
+            <div class="sig-stage active-pad" id="main-sig-stage">
+              <canvas id="main-sig-canvas" class="sig-canvas" aria-label="Área para firmar con el dedo"></canvas>
+              <div class="sig-guide-line"></div>
+              <div class="sig-placeholder" id="main-sig-placeholder">
+                👆 Firma aquí con tu dedo o mouse<br />
+                <span style="font-size:12px; font-weight:500;">(La pantalla no se moverá mientras trazas tu firma)</span>
+              </div>
+            </div>
+
+            <!-- Controles de tinta -->
+            <div class="sig-toolbar">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div class="color-dots" aria-label="Color de tinta">
+                  <button type="button" class="color-dot selected" data-pen-color="#0f172a" style="background:#0f172a;" title="Tinta negra"></button>
+                  <button type="button" class="color-dot" data-pen-color="#1d4ed8" style="background:#1d4ed8;" title="Tinta azul"></button>
+                  <button type="button" class="color-dot" data-pen-color="#0f766e" style="background:#0f766e;" title="Tinta verde"></button>
+                </div>
+                <label style="font-size:12.5px; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+                  Grosor:
+                  <input type="range" id="pen-width" min="1.5" max="6" step="0.5" value="2.8" style="width:84px;" />
+                </label>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sig-undo">↩️ Deshacer</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-sig-clear">🧹 Limpiar</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-sig-fullscreen">⛶ Pantalla grande</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); align-items:center; justify-content:space-between;">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                🖼️ Subir foto de firma
+                <input type="file" id="sig-upload-input" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-primary" id="btn-save-signature">
+                ✅ Guardar firma para el PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Firmas Guardadas</h2>
+            <p class="card-subtitle">Se pegan automáticamente en el documento con fondo transparente.</p>
+            <div class="grid-2" id="saved-signatures-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. GENERAR PDF E IMPRIMIR ==================== -->
+        <section id="view-pdf" class="view-panel">
+          <div class="page-header no-print">
+            <div>
+              <h1>4. Generar PDF e Imprimir</h1>
+              <p>Incluye datos de la empresa, resultado PHVA, todos los estándares 0312 evaluados, plan de mejoramiento y firmas pegadas.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft" id="btn-stamp-all-sigs">
+                ✍️ Pegar firmas
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-download-pdf">
+                📥 Guardar PDF
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-print-doc">
+                🖨️ Imprimir
+              </button>
+            </div>
+          </div>
+
+          <!-- Documento completo listo para PDF / Impresión -->
+          <article id="document-preview-container" class="doc-sheet"></article>
+        </section>
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV (4 BOTONES GRANDES) -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+      <button class="bottom-nav-btn active" data-tab="empresa">
+        <span class="ico">🏢</span>
+        <span>Empresa</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="auditoria">
+        <span class="ico">✅</span>
+        <span>0312</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="firma">
+        <span class="ico">✍️</span>
+        <span>Firma</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="pdf">
+        <span class="ico">📄</span>
+        <span>PDF</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: FIRMA RÁPIDA EN PANTALLA GRANDE -->
+  <div class="modal-backdrop" id="modal-quick-sign" role="dialog" aria-modal="true" aria-labelledby="modal-sign-title">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 id="modal-sign-title">✍️ Firmar en pantalla</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-sign-modal">Cerrar</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin:0 0 10px;" id="modal-sign-subtitle">
+        Traza la firma con el dedo y pulsa "Guardar y pegar firma".
+      </p>
+      <div class="sig-stage active-pad">
+        <canvas id="modal-sig-canvas" class="sig-canvas" style="height: 260px;"></canvas>
+        <div class="sig-guide-line"></div>
+        <div class="sig-placeholder" id="modal-sig-placeholder">👆 Firma aquí con tu dedo</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-undo">↩️ Deshacer</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-clear">🧹 Limpiar</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-modal-confirm-sign">
+          ✅ Guardar y pegar firma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALAR EN ANDROID / IPHONE -->
+  <div class="modal-backdrop" id="modal-install" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-install-title">📲 Instalar como App en Android y iPhone</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-install">Cerrar</button>
+      </div>
+      <div id="native-install-wrap" style="display:none; margin-bottom:14px; padding:12px; background:var(--primary-soft); border:1px solid #99f6e4; border-radius:10px;">
+        <strong>¡Tu navegador permite instalarla con un toque!</strong>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-primary" id="btn-trigger-pwa-install">Instalar en pantalla de inicio</button>
+        </div>
+      </div>
+      <div style="font-size:13.5px; line-height:1.55; color:var(--text-muted);">
+        <p style="margin-top:0;"><strong>En Android (Chrome):</strong> menú <strong>⋮</strong> → <strong>Instalar aplicación</strong>.</p>
+        <p style="margin-bottom:0;"><strong>En iPhone (Safari):</strong> botón <strong>Compartir</strong> → <strong>Agregar a inicio</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESPALDO JSON -->
+  <div class="modal-backdrop" id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-backup-title">💾 Respaldo de datos y firmas</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-backup">Cerrar</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+        Guarda una copia de tus datos de empresa, evaluación 0312 y firmas para restaurarlos en otro dispositivo.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-primary" id="btn-export-json">⬇️ Descargar respaldo (.json)</button>
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          ⬆️ Restaurar respaldo (.json)
+          <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-danger" id="btn-reset-all">🗑️ Reiniciar datos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js" defer></script>
+  <script src="./signature.js" defer></script>
+  <script src="./pdf-export.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
